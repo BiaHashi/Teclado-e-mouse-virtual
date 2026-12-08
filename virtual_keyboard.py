@@ -1,9 +1,13 @@
 import cv2
 import mediapipe as mp
-from pynput.keyboard import Key,Controller
+from pynput.keyboard import Key,KeyCode,Controller
 
 keyboard = Controller()
 cap = cv2.VideoCapture(0)
+
+width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
 mp_hands = mp.solutions.hands
 mp_drawing = mp.solutions.drawing_utils
 
@@ -11,7 +15,11 @@ hands = mp_hands.Hands(min_detection_confidence=0.8,min_tracking_confidence=0.5)
 
 tip_ids = [4,8,12,16,20]
 
+state = None
+
 def count_fingers(image,hand_landmarks,hand_no=0):
+    global state
+
     if not hand_landmarks:
         return 0
     
@@ -29,7 +37,28 @@ def count_fingers(image,hand_landmarks,hand_no=0):
                 fingers.append(0)
     
     total_fingers = fingers.count(1)
-    return total_fingers
+    
+    if total_fingers == 4:
+        state = "Play"
+
+    if total_fingers == 0 and state == "Play":
+        state = "Pause"
+        #keyboard.press(Key.space)
+        keyboard.press(KeyCode.from_char("k"))
+        keyboard.release(KeyCode.from_char("k"))
+
+    finger_tip_x = (landmarks[8].x)*width
+
+    if total_fingers == 1:
+        if finger_tip_x < width - 450:
+            print("Reproduzir para trás")
+            keyboard.press(Key.left)
+
+        if finger_tip_x > width - 150:
+            print("Reproduzir para frente")
+            keyboard.press(Key.right)
+
+    #return total_fingers
 
 def draw_hand_landmarks(image,hand_landmarks):
     if hand_landmarks:
