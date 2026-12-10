@@ -51,6 +51,31 @@ def count_fingers(image,hand_landmarks,hand_no=0):
 
         cv2.line(image,(finger_tip_x,finger_tip_y),(thumb_tip_x,thumb_tip_y),(255,0,0),2)
 
+        center_x = int((finger_tip_x + thumb_tip_x)/2)
+        center_y = int((finger_tip_y + thumb_tip_y)/2)
+
+        cv2.circle(image,(center_x,center_y),2,(0,255,0),2)
+
+        distance = math.sqrt(((finger_tip_x - thumb_tip_x)**2)+((finger_tip_y - thumb_tip_y)**2))
+
+        print("Tamanho da tela do computador: ",screen_width,screen_height,"\nTamanho da janela de resultado: ",width,height)
+        print("Posição do mouse: ",mouse.position,"\nPosição central da linha das pontas: ",center_x,center_y)
+
+        relative_mouse_x = (center_x / width) * screen_width
+        relative_mouse_y = (center_y / height) * screen_height
+
+        mouse.position = (relative_mouse_x,relative_mouse_y)
+
+        if distance > 40:
+            if pinch == True:
+                pinch = False
+                mouse.release(Button.left)
+
+        if distance <= 40:
+            if pinch == False:
+                pinch = True
+                mouse.press(Button.left)
+
 def draw_hand_landmarks(image,hand_landmarks):
     if hand_landmarks:
         for landmarks in hand_landmarks:
