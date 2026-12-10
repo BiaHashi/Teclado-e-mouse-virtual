@@ -74,4 +74,4 @@ git clone https://github.com/BiaHashi/Teclado-e-mouse-virtual
 - **Isenção de Garantia:** O software é fornecido "como está", sem garantias de qualquer tipo, explícitas ou implícitas. Os autores não são responsáveis por quaisquer danos decorrentes do uso do software.
 
 ## 👩🏻‍💻 Autor(es)
-- [@BiaHashii](https://github.com/BiaHashi)
+- [@BiaHashi](https://github.com/BiaHashi)
